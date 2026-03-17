@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wellbeing Alert Digest</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 18px; color: #1b1f23; }
+    h1 { font-size: 20px; margin: 0 0 10px; }
+    .sub { color: #57606a; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .card { border: 1px solid #d0d7de; border-radius: 10px; padding: 12px 12px; background: #fff; }
+    .counts { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill { padding: 6px 10px; border-radius: 999px; font-size: 12px; border: 1px solid #d0d7de; background: #f6f8fa; }
+    .pill.high { border-color: #ff8182; background: #ffebe9; }
+    .pill.medium { border-color: #f7c843; background: #fff8c5; }
+    .pill.low { border-color: #6cb6ff; background: #ddf4ff; }
+    ul { padding-left: 18px; margin: 8px 0 0; }
+    li { margin: 6px 0; line-height: 1.25rem; }
+    li .date { display: inline-block; min-width: 92px; color: #57606a; }
+    li .type { display: inline-block; min-width: 230px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    li.sev.high .type { color: #cf222e; }
+    li.sev.medium .type { color: #9a6700; }
+    li.sev.low .type { color: #0550ae; }
+    .muted { color: #6e7781; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px; border-bottom: 1px solid #d8dee4; text-align: left; }
+    th { background: #f6f8fa; position: sticky; top: 0; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .trend { display: flex; align-items: flex-end; gap: 3px; height: 72px; padding: 6px 6px 2px; border: 1px solid #d0d7de; border-radius: 8px; background: #f6f8fa; overflow-x: auto; }
+    .bar { width: 10px; background: #218bff; border-radius: 3px 3px 0 0; opacity: 0.85; }
+    .bar:hover { opacity: 1; }
+    .foot { margin-top: 10px; color: #6e7781; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Wellbeing Alert Digest</h1>
+  <div class="sub">Offline report generated locally from daily JSON files.</div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="counts">
+        <div class="pill high">High: 0</div>
+        <div class="pill medium">Medium: 7</div>
+        <div class="pill low">Low: 0</div>
+        <div class="pill">Total alerts: 7</div>
+        <div class="pill">Days loaded: 5</div>
+      </div>
+      <ul><li class='sev medium'><span class='date'>2026-03-04</span><span class='type'>HYPERACTIVITY_SPIKE</span><span class='exp'>Energy/activity spiked above typical levels (baseline ~61.7, today 110.0).</span></li>
+<li class='sev medium'><span class='date'>2026-03-04</span><span class='type'>REGRESSION</span><span class='exp'>After a few days of improvement, wellbeing dropped again in a noticeable way.</span></li>
+<li class='sev medium'><span class='date'>2026-03-04</span><span class='type'>SOCIAL_WITHDRAWAL</span><span class='exp'>Social engagement dipped noticeably and gaze/eye-contact indicators look avoidant.</span></li>
+<li class='sev medium'><span class='date'>2026-03-04</span><span class='type'>SUDDEN_DROP</span><span class='exp'>Wellbeing dropped sharply compared to baseline (baseline ~72.3, today 40.0).</span></li>
+<li class='sev medium'><span class='date'>2026-03-05</span><span class='type'>HYPERACTIVITY_SPIKE</span><span class='exp'>Energy/activity spiked above typical levels (baseline ~61.7, today 115.0).</span></li>
+<li class='sev medium'><span class='date'>2026-03-05</span><span class='type'>SOCIAL_WITHDRAWAL</span><span class='exp'>Social engagement dipped noticeably and gaze/eye-contact indicators look avoidant.</span></li>
+<li class='sev medium'><span class='date'>2026-03-05</span><span class='type'>SUDDEN_DROP</span><span class='exp'>Wellbeing dropped sharply compared to baseline (baseline ~72.3, today 35.0).</span></li></ul>
+    </div>
+
+    <div class="card">
+      <div style="margin-bottom:8px;"><b>Wellbeing trend</b> <span class="muted">(relative bars)</span></div>
+      <div class="trend" aria-label="Wellbeing trend bars"><div class='bar' title='2026-03-01 — 70.0' style='height:56px'></div><div class='bar' title='2026-03-02 — 72.0' style='height:58px'></div><div class='bar' title='2026-03-03 — 75.0' style='height:60px'></div><div class='bar' title='2026-03-04 — 40.0' style='height:32px'></div><div class='bar' title='2026-03-05 — 35.0' style='height:28px'></div></div>
+    </div>
+
+    <div class="card">
+      <div style="margin-bottom:8px;"><b>Daily metrics</b></div>
+      <div style="max-height: 380px; overflow: auto; border-radius: 8px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Wellbeing</th>
+              <th>Social</th>
+              <th>Energy</th>
+              <th>Face detected</th>
+              <th>Eye contact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2026-03-01</td><td class='num'>70.0</td><td class='num'>65.0</td><td class='num'>60.0</td><td>yes</td><td>yes</td></tr>
+<tr><td>2026-03-02</td><td class='num'>72.0</td><td class='num'>67.0</td><td class='num'>62.0</td><td>yes</td><td>yes</td></tr>
+<tr><td>2026-03-03</td><td class='num'>75.0</td><td class='num'>68.0</td><td class='num'>63.0</td><td>yes</td><td>yes</td></tr>
+<tr><td>2026-03-04</td><td class='num'>40.0</td><td class='num'>30.0</td><td class='num'>110.0</td><td>yes</td><td>no</td></tr>
+<tr><td>2026-03-05</td><td class='num'>35.0</td><td class='num'>25.0</td><td class='num'>115.0</td><td>no</td><td>no</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    Processed in chronological order. Baseline uses first 3 days (or fewer if not available).
+  </div>
+</body>
+</html>
